@@ -1192,7 +1192,7 @@ static int display_read_byte_reg(uint32_t addr, uint8_t *val_p)
 		*val_p = (DISPLAY_FB_WIDTH >> 1) & 0x00FF;
 		return 0;
 	case DISPLAY_WIDHT_H_OFF:
-		*val_p = ((DISPLAY_FB_HEIGHT >> 1) & 0xFF00) >> 8;
+		*val_p = ((DISPLAY_FB_WIDTH >> 1) & 0xFF00) >> 8;
 		return 0;
 	default:
 		if (addr >= DISPLAY_FB_OFF + DISPLAY_RAM_SIZE) {
