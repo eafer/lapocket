@@ -5620,6 +5620,7 @@ SDL_AppResult SDL_AppIterate(void *appstate)
 {
 	void *pixels = NULL;
 	int pitch;
+	int row, in_off, out_off;
 
 	prompt_loop();
 	display_update_output();
@@ -5636,12 +5637,16 @@ SDL_AppResult SDL_AppIterate(void *appstate)
 		}
 	}
 
-	pitch = DISPLAY_FB_WIDTH << 2;
 	if (!SDL_LockTexture(display_texture, NULL, &pixels, &pitch)) {
 		fprintf(stderr, "%s: failed to lock the texture (%s)\n", progname, SDL_GetError());
 		return SDL_APP_FAILURE;
 	}
-	memcpy(pixels, display.output, sizeof(display.output));
+	in_off = out_off = 0;
+	for (row = 0; row < DISPLAY_FB_HEIGHT; ++row) {
+		memcpy(pixels + out_off, display.output + in_off, DISPLAY_FB_WIDTH << 2);
+		in_off += DISPLAY_FB_WIDTH;
+		out_off += pitch;
+	}
 	SDL_UnlockTexture(display_texture);
 
 	if (!SDL_RenderTexture(renderer, display_texture, NULL, &display_rect)) {
