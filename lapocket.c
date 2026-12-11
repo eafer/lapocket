@@ -5261,7 +5261,7 @@ static int parse_options(int argc, char *argv[])
 
 	/* TODO: debugger commands to insert and eject the card */
 	if (card_name) {
-		card_file = fopen(card_name, "r+");
+		card_file = fopen(card_name, "rb+");
 		if (!card_file) {
 			perror(progname);
 			return 1;
@@ -12353,7 +12353,7 @@ static int load_command_handler(int argc, const char **argv)
 	}
 	path = argv[1];
 
-	file = fopen(path, "r");
+	file = fopen(path, "rb");
 	if (!file) {
 		perror("load");
 		return CLI_CONTINUE;
